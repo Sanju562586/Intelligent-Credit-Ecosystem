@@ -1,38 +1,228 @@
-.App {
-  text-align: center;
+/* --- 1. Global & Layout Setup --- */
+:root {
+  --bg-light: #F8F9FA;
+  --bg-white: #FFFFFF;
+  --text-dark: #1C1C1E;
+  --blue: #0A84FF;
+  --green: #34C759;
+  --orange: #FF9500;
+  --grey: #E5E5EA;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Prevents vertical scroll */
+  margin: 0;
+  background-color: var(--bg-light);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-dark);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.app-container {
   display: flex;
   flex-direction: column;
+  height: 100vh;
+}
+
+/* --- 2. UPDATED Header with Wellness Sun --- */
+.app-header {
+  padding: 20px 30px;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--grey);
+  flex-shrink: 0;
+  display: flex; /* Use flexbox to align sun and text */
+  align-items: center;
+  gap: 20px;
+}
+
+.header-text h2 {
+  margin: 0;
+  color: var(--text-dark); /* Dark text for a cleaner look */
+  font-size: 1.8rem;
+}
+.header-text p {
+  margin: 0;
+  font-size: 1rem;
+  color: #8A8A8E;
+}
+
+/* --- 3. NEW Wellness Sun Styles --- */
+.wellness-sun-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0; /* Don't let the sun shrink */
+}
+
+.wellness-sun {
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-weight: 600;
+  z-index: 2;
+  transition: all 0.5s ease-out;
+}
+.sun-score {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.sun-label {
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.wellness-sun-glow {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  z-index: 1;
+  transition: all 0.5s ease-out;
+  animation: subtle-pulse 4s infinite ease-in-out;
+}
+
+@keyframes subtle-pulse {
+  0% { transform: scale(1); opacity: 0.7; }
+  50% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 0.7; }
+}
+
+
+/* --- 4. The Horizontal Scroll Container --- */
+.dashboard-scroll-container {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 30px;
+  gap: 30px;
+}
+
+/* --- 5. Base Panel Styling --- */
+.dashboard-panel {
+  background: var(--bg-white);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.07);
+  padding: 25px;
+  flex-shrink: 0;
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+}
+.dashboard-panel h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.25rem;
+}
+.panel-medium {
+  width: 300px; /* A smaller panel for the actions */
+}
+
+/* --- 6. NEW Quick Actions (Panel 1) --- */
+.quick-actions-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex-grow: 1;
+  justify-content: center;
+}
+
+.action-button {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 10px;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.action-button:hover {
+  transform: scale(1.03);
+}
+
+/* Primary Action */
+.action-button {
+  background-color: var(--blue);
   color: white;
 }
-
-.App-link {
-  color: #61dafb;
+/* Secondary Action */
+.action-button.action-secondary {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  border: 1px solid var(--grey);
+}
+.action-button svg {
+  stroke: currentColor;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+
+/* --- 7. Cash Flow Chart (Panel 2) --- */
+.cash-flow-container {
+  flex-grow: 1;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  gap: 30px;
 }
+.bar-group {
+  flex-basis: 100px;
+  text-align: center;
+}
+.bar-wrapper {
+  height: 200px;
+  background-color: var(--bg-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.bar {
+  width: 100%;
+  animation: growBar 1s ease-out forwards;
+}
+@keyframes growBar {
+  from { height: 0%; }
+}
+.income-bar { background-color: var(--green); }
+.expense-bar { background-color: var(--orange); }
+
+.bar-group label {
+  margin-top: 10px;
+  display: block;
+  font-weight: 600;
+}
+.bar-group span {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+.income-bar + label + span { color: var(--green); }
+.expense-bar + label + span { color: var(--orange); }
+
+/* --- 8. Spending Donut (Panel 3) --- */
+.donut-chart-container {
+  width: 100%;
+  height: 250px;
+  flex-grow: 1;
+}
+.recharts-legend-item-text {
+  color: var(--text-dark) !important;
+}
+.recharts-pie-label-text {
+  font-weight: 600;
+  fill: var(--text-dark) !important;
+}
+
+/* --- 9. REMOVED STYLES --- */
+/* (All styles for .ai-mentor-card, .loading-spinner, 
+   .gauge-container, .gauge-svg, etc. have been removed) */
